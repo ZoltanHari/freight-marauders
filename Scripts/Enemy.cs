@@ -14,7 +14,7 @@ public partial class Enemy : CharacterBody2D
 		_player = GetNode<Player>("/root/Game/Player");
 		_pathfinding = GetNode<NavigationAgent2D>("PathFinding");
 		_timer = GetNode<Timer>("Timer");
-		_timer.Timeout += OnTimerTimeout;
+		// _timer.Timeout += OnTimerTimeout;
 		area.BodyEntered += OnBodyEntered;
 		area.BodyExited += OnBodyExited;
 	}
@@ -24,6 +24,8 @@ public partial class Enemy : CharacterBody2D
 		Vector2 direction = (_pathfinding.GetNextPathPosition() - GlobalPosition).Normalized();
 		Velocity = Speed * direction;
 		MoveAndSlide();
+		
+		MakePath();
 	}
 
 	private void MakePath()
@@ -45,10 +47,5 @@ public partial class Enemy : CharacterBody2D
 		{
 			_target = null;
 		}
-	}
-
-	private void OnTimerTimeout()
-	{
-		MakePath();
 	}
 }
