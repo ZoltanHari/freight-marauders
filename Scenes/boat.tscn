@@ -32,4 +32,6 @@ scale = Vector2(0.00222222, 0.0393939)
 texture = ExtResource("3_ncpo1")
 
 [node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="."]
-radius = 50.0
+vertices = PackedVector2Array(-34, 34, 34, 34, 34, -34, -34, -34)
+affect_navigation_mesh = true
+carve_navigation_mesh = true

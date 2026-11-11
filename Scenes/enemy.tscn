@@ -6,8 +6,8 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fs7ks"]
 size = Vector2(920, 680)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_nfae8"]
-radius = 5070.61
+[sub_resource type="CircleShape2D" id="CircleShape2D_2inu7"]
+radius = 5468.29
 
 [node name="Enemy" type="CharacterBody2D"]
 scale = Vector2(0.015, 0.015)
@@ -24,17 +24,24 @@ shape = SubResource("RectangleShape2D_fs7ks")
 
 [node name="Sight" type="Area2D" parent="."]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Sight"]
-shape = SubResource("CircleShape2D_nfae8")
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sight"]
+visible = false
+position = Vector2(-2866.67, 133.333)
+rotation = -0.160881
+scale = Vector2(8818.63, 6482.45)
+polygon = PackedVector2Array(0.259, 0.966, 0.5, 0.866, 0.707, 0.707, 0.866, 0.5, 0.966, 0.259, 1, 0, 0.966, -0.259, 0.866, -0.5, 0.707, -0.707, 0.5, -0.866, 0.259, 0.966)
+disabled = true
 
-[node name="RayCast2D" type="RayCast2D" parent="Sight"]
-scale = Vector2(1, 1)
-collision_mask = 9
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sight"]
+shape = SubResource("CircleShape2D_2inu7")
 
 [node name="PathFinding" type="NavigationAgent2D" parent="."]
 avoidance_enabled = true
 debug_enabled = true
 
 [node name="Timer" type="Timer" parent="."]
-wait_time = 0.5
+wait_time = 0.05
 autostart = true
+
+[node name="EndChase" type="Timer" parent="."]
+wait_time = 2.5
