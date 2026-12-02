@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://db3wi4cda4cty"
-path="res://.godot/imported/Ocean1.png-a70cb07c40f0a4397253cf8ec7e71662.ctex"
+uid="uid://c74mf5ybkh4wn"
+path="res://.godot/imported/floss-idle-with-sail-transp.png-1887288bdb379c9d6dfa68a1e7b8186b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/sprites/Ship Asset Pack/Ocean1.png"
-dest_files=["res://.godot/imported/Ocean1.png-a70cb07c40f0a4397253cf8ec7e71662.ctex"]
+source_file="res://Assets/floss-idle-with-sail-transp.png"
+dest_files=["res://.godot/imported/floss-idle-with-sail-transp.png-1887288bdb379c9d6dfa68a1e7b8186b.ctex"]
 
 [params]
 

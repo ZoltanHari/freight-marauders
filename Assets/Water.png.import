@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ct64x4admvxgp"
-path="res://.godot/imported/SHIP_rework-base2.png-fa1b83a0f3049332545c138558d73929.ctex"
+uid="uid://dtfybyhg4dccd"
+path="res://.godot/imported/Water.png-b2e18ca3bc1ee31d8f0e6ddd4a76a170.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/sprites/Ship Asset Pack/ship bases/SHIP_rework-base2.png"
-dest_files=["res://.godot/imported/SHIP_rework-base2.png-fa1b83a0f3049332545c138558d73929.ctex"]
+source_file="res://Assets/Water.png"
+dest_files=["res://.godot/imported/Water.png-b2e18ca3bc1ee31d8f0e6ddd4a76a170.ctex"]
 
 [params]
 

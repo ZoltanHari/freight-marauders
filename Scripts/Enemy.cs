@@ -1,5 +1,4 @@
 using Godot;
-using System.Collections.Generic;	
 
 public partial class Enemy : CharacterBody2D
 {
@@ -13,7 +12,6 @@ public partial class Enemy : CharacterBody2D
 	
 	private bool _followPlayer;
 	private bool _goBack;
-	private Dictionary<Node2D, RayCast2D> _inFov = new Dictionary<Node2D, RayCast2D>();
 	
 	public override void _Ready()
 	{
@@ -27,17 +25,20 @@ public partial class Enemy : CharacterBody2D
 		area.BodyExited += OnBodyExited;
 		_timer.Timeout += OnTimerTimeout;
 		_endChase.Timeout += OnChaseTimerTimeout;
+		_rayCast = GetNode<RayCast2D>("LOS");
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
-		foreach (RayCast2D things in _inFov.Values)
+		if(_player == null) return;
 		{
-			_rayCast = _inFov[things];
-			_rayCast.TargetPosition = things.GlobalPosition - GlobalPosition;
+			_rayCast.TargetPosition = _rayCast.ToLocal(_player.GlobalPosition);
+			_rayCast.ForceRaycastUpdate();
 		}
 
-		if(_followPlayer || _goBack)
+		//GD.Print(_rayCast.GetCollider());
+		
+		if( _rayCast.GetCollider() is Player || _goBack)
 		{
 			Vector2 direction = (_pathfinding.GetNextPathPosition() - GlobalPosition).Normalized();
             
@@ -48,6 +49,11 @@ public partial class Enemy : CharacterBody2D
 			}
 		}
 
+		else
+		{
+			_endChase.Start();
+		}
+
 		if (_pathfinding.IsNavigationFinished())
 		{
 			Velocity = Vector2.Zero;
@@ -56,7 +62,7 @@ public partial class Enemy : CharacterBody2D
 	
 	private void MakePath()
 	{
-		if(_followPlayer)
+		if(_rayCast.GetCollider() is Player)
 		{
 			_pathfinding.TargetPosition = _player.GlobalPosition;
 		}
@@ -71,10 +77,6 @@ public partial class Enemy : CharacterBody2D
 	{
 		if (body is Player)
 		{
-			_followPlayer = true;
-			_rayCast = new RayCast2D();
-			_inFov[body] = _rayCast;
-			AddChild(_rayCast);
 		}
 	}
 	
@@ -83,8 +85,8 @@ public partial class Enemy : CharacterBody2D
 		if (body is Player)
 		{
 			_endChase.Start();
-			_inFov[body].QueueFree();
-			_inFov.Remove(body);
+			_rayCast.TargetPosition = _rayCast.ToLocal(_startPos.GlobalPosition);
+			_rayCast.ForceRaycastUpdate();
 		}
 	} 
 	
@@ -95,7 +97,6 @@ public partial class Enemy : CharacterBody2D
 	
 	private void OnChaseTimerTimeout()
 	{
-		_followPlayer = false;
 		_goBack =  true;
 	}
 }

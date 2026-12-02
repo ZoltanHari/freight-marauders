@@ -1,4 +1,5 @@
 using Godot;
+using System.Collections.Generic;
 
 public partial class Boat : CharacterBody2D
 {
@@ -16,8 +17,16 @@ public partial class Boat : CharacterBody2D
 	Label _boatLabel;
 	Ladder _ladder;
 	Node _ogParent;
+	AnimatedSprite2D _sprite;
     
-
+	private readonly Dictionary<string, Vector2> _animationOffsets = new()
+	{
+		{ "up", new Vector2(-11, 0) },
+		{ "down", new Vector2(0, 0) },
+		{ "left", new Vector2(-6, 37) },
+		{ "right", new Vector2(-7, 7) }
+	};
+	
 	public override void _Ready()
 	{
 		_seatMarker = GetNode<Marker2D>("SeatMarker");
@@ -25,9 +34,11 @@ public partial class Boat : CharacterBody2D
         _area = GetNode<Area2D>("InteractArea");
         _boatLabel = GetNode<Label>("/root/Game/Boat/BoatText");
         _ladder = GetNode<Ladder>("/root/Game/CargoShip/Ladder");
+        _sprite = GetNode<AnimatedSprite2D>("Sprite2D");
         _area.BodyEntered += OnBodyEntered;
 		_area.BodyExited += OnBodyExited;
 		_ogParent = _player.GetParent();
+		_sprite.AnimationChanged += OnAnimationChanged;
 	}
 	public override void _PhysicsProcess(double delta)
 	{
@@ -38,13 +49,57 @@ public partial class Boat : CharacterBody2D
 
         if (_playerInBoat)
         {
-            float rotationDirection = Input.GetAxis("steer_left", "steer_right");
+            /* float rotationDirection = Input.GetAxis("steer_left", "steer_right");
 			Rotation += rotationDirection * RotationSpeed * (float)delta;
 
 			float moveDirection = Input.GetAxis("move_forward", "move_backward");
-			Velocity = Transform.Y * moveDirection * Speed;
+			Velocity = Transform.Y * moveDirection * Speed; */
+            
+            var velocity = Vector2.Zero;
+            
+	        Vector2 direction = Input.GetVector("move_left", "move_right", "move_up", "move_down");
+	        if (direction != Vector2.Zero)
+	        {
+		        velocity.X = direction.X * Speed * (float)delta;
+	        }
+	        else
+	        {
+		        velocity.X = Mathf.MoveToward(Velocity.X, 0, Speed);
+	        }
+            
+	        if (direction != Vector2.Zero)
+	        {
+		        velocity.Y = direction.Y * Speed * (float)delta;
+	        }
+	        else
+	        {
+		        velocity.Y = Mathf.MoveToward(Velocity.Y, 0, Speed);
+	        }
 
-			MoveAndSlide();
+	        Position += velocity.Normalized() * Speed * (float)delta;
+
+	        MoveAndSlide();
+	        
+	        if (Input.IsActionPressed("move_left"))
+	        {
+		        _sprite.Play("left");
+	        }
+	        
+	        if (Input.IsActionPressed("move_right"))
+	        {
+		        _sprite.Play("right");
+	        }
+	        
+	        if (Input.IsActionPressed("move_up"))
+	        {
+		        _sprite.Play("up");
+	        }
+	        
+	        if (Input.IsActionPressed("move_down"))
+	        {
+		        _sprite.Play("down");
+	        }
+	        
         }
 
         if (!_playerInBoat && _isPlayerNearBoat)
@@ -131,4 +186,19 @@ public partial class Boat : CharacterBody2D
             _isPlayerNearBoat = false;
 		}
 	}
+    
+    private void OnAnimationChanged()
+    {
+	    string currentAnim = _sprite.Animation;
+
+	    if (_animationOffsets.TryGetValue(currentAnim, out Vector2 offset))
+	    {
+		    _sprite.Offset = offset;
+	    }
+	    
+	    else
+	    {
+		    _sprite.Offset = Vector2.Zero;
+	    }
+    }
 }
