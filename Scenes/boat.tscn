@@ -1,6 +1,6 @@
-[gd_scene load_steps=22 format=3 uid="uid://d1f02fj4dqkfi"]
+[gd_scene format=3 uid="uid://d1f02fj4dqkfi"]
 
-[ext_resource type="Script" path="res://Scripts/Boat.cs" id="1_g7r5y"]
+[ext_resource type="Script" uid="uid://b6b61crwqha84" path="res://Scripts/Boat.cs" id="1_g7r5y"]
 [ext_resource type="Texture2D" uid="uid://c74mf5ybkh4wn" path="res://Assets/floss-idle-with-sail-transp.png" id="2_bemsc"]
 [ext_resource type="Texture2D" uid="uid://bvasyc0b2gkdf" path="res://Assets/shitty_peed.png" id="3_ncpo1"]
 
@@ -83,7 +83,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_xshvg")
 }],
-"loop": true,
+"loop": 1,
 "name": &"down",
 "speed": 5.0
 }, {
@@ -100,7 +100,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_08b2b")
 }],
-"loop": true,
+"loop": 1,
 "name": &"left",
 "speed": 5.0
 }, {
@@ -117,7 +117,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_48nfn")
 }],
-"loop": true,
+"loop": 1,
 "name": &"right",
 "speed": 5.0
 }, {
@@ -134,7 +134,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_bffrx")
 }],
-"loop": true,
+"loop": 1,
 "name": &"up",
 "speed": 5.0
 }]
@@ -142,35 +142,34 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_badgh"]
 size = Vector2(57, 49)
 
-[node name="Boat" type="CharacterBody2D"]
+[node name="Boat" type="CharacterBody2D" unique_id=1589037463]
 motion_mode = 1
 script = ExtResource("1_g7r5y")
 
-[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1754860612]
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_s8wm8")
 animation = &"down"
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1547312578]
 build_mode = 1
 polygon = PackedVector2Array(21, -4, -34, -5, -34, 46, 22, 46)
-disabled = true
 
-[node name="InteractArea" type="Area2D" parent="."]
+[node name="InteractArea" type="Area2D" parent="." unique_id=995551494]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea" unique_id=132205307]
 position = Vector2(-5.5, 21.5)
 shape = SubResource("RectangleShape2D_badgh")
 
-[node name="SeatMarker" type="Marker2D" parent="."]
+[node name="SeatMarker" type="Marker2D" parent="." unique_id=1274382283]
 
-[node name="Door" type="Sprite2D" parent="."]
+[node name="Door" type="Sprite2D" parent="." unique_id=1110164100]
 visible = false
 position = Vector2(-31, 1)
 scale = Vector2(0.00222222, 0.0393939)
 texture = ExtResource("3_ncpo1")
 
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="."]
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=1973826457]
 visible = false
 vertices = PackedVector2Array(-34, 34, 34, 34, 34, -34, -34, -34)
 affect_navigation_mesh = true

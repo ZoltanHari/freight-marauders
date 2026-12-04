@@ -30,15 +30,16 @@ public partial class Enemy : CharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
-		if(_player == null) return;
+		/* if(_player == null) return;
 		{
 			_rayCast.TargetPosition = _rayCast.ToLocal(_player.GlobalPosition);
 			_rayCast.ForceRaycastUpdate();
 		}
 
 		//GD.Print(_rayCast.GetCollider());
-		
-		if( _rayCast.GetCollider() is Player || _goBack)
+		*/
+		//if(_rayCast.GetCollider() is Player || _goBack)
+		if(_followPlayer || _goBack)
 		{
 			Vector2 direction = (_pathfinding.GetNextPathPosition() - GlobalPosition).Normalized();
             
@@ -77,6 +78,7 @@ public partial class Enemy : CharacterBody2D
 	{
 		if (body is Player)
 		{
+			_followPlayer = true;
 		}
 	}
 	
