@@ -6,7 +6,7 @@ public partial class Enemy : CharacterBody2D
 	Player _player;
 	NavigationAgent2D _pathfinding;
 	Timer _timer;
-	Timer _endChase;
+	Timer _stopfollow;
 	Marker2D _startPos;
 	RayCast2D _rayCast;
 	
@@ -19,27 +19,26 @@ public partial class Enemy : CharacterBody2D
 		_player = GetNode<Player>(	"/root/Game/Player");
 		_pathfinding = GetNode<NavigationAgent2D>("PathFinding");
 		_timer = GetNode<Timer>("Timer");
-		_endChase = GetNode<Timer>("EndChase");
+		_stopfollow = GetNode<Timer>("StopFollow");
 		_startPos = GetNode<Marker2D>("/root/Game/StartPos");
+		_rayCast = GetNode<RayCast2D>("LOS");
 		area.BodyEntered += OnBodyEntered;
 		area.BodyExited += OnBodyExited;
 		_timer.Timeout += OnTimerTimeout;
-		_endChase.Timeout += OnChaseTimerTimeout;
-		_rayCast = GetNode<RayCast2D>("LOS");
+		_stopfollow.Timeout += OnChaseTimerTimeout;
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
-		/* if(_player == null) return;
-		{
-			_rayCast.TargetPosition = _rayCast.ToLocal(_player.GlobalPosition);
-			_rayCast.ForceRaycastUpdate();
-		}
 
-		//GD.Print(_rayCast.GetCollider());
-		*/
-		//if(_rayCast.GetCollider() is Player || _goBack)
-		if(_followPlayer || _goBack)
+		if (_rayCast.GetCollider() is not Player)
+		{
+			_stopfollow.Start();
+			_rayCast.TargetPosition = _rayCast.ToLocal(_player.GlobalPosition);
+
+		}
+		
+		if(_followPlayer || _goBack) 
 		{
 			Vector2 direction = (_pathfinding.GetNextPathPosition() - GlobalPosition).Normalized();
             
@@ -50,11 +49,6 @@ public partial class Enemy : CharacterBody2D
 			}
 		}
 
-		else
-		{
-			_endChase.Start();
-		}
-
 		if (_pathfinding.IsNavigationFinished())
 		{
 			Velocity = Vector2.Zero;
@@ -63,7 +57,7 @@ public partial class Enemy : CharacterBody2D
 	
 	private void MakePath()
 	{
-		if(_rayCast.GetCollider() is Player)
+		if(_followPlayer)
 		{
 			_pathfinding.TargetPosition = _player.GlobalPosition;
 		}
@@ -73,12 +67,15 @@ public partial class Enemy : CharacterBody2D
 			_pathfinding.TargetPosition = _startPos.GlobalPosition;
 		}
 	}
-	
+
 	private void OnBodyEntered(Node2D body)
 	{
-		if (body is Player)
+		if (body is Player && _rayCast.GetCollider() is Player)
 		{
 			_followPlayer = true;
+			_rayCast.TargetPosition = _rayCast.ToLocal(_player.GlobalPosition);
+			_rayCast.ForceRaycastUpdate();
+			_stopfollow.Stop();
 		}
 	}
 	
@@ -86,19 +83,22 @@ public partial class Enemy : CharacterBody2D
 	{
 		if (body is Player)
 		{
-			_endChase.Start();
-			_rayCast.TargetPosition = _rayCast.ToLocal(_startPos.GlobalPosition);
-			_rayCast.ForceRaycastUpdate();
+			_stopfollow.Start();
 		}
 	} 
 	
 	private void OnTimerTimeout()
 	{
+		GD.Print(_rayCast.GetCollider());
+		GD.Print(_stopfollow.GetTimeLeft());
 		MakePath();
 	}
 	
 	private void OnChaseTimerTimeout()
 	{
-		_goBack =  true;
+		_followPlayer = false;
+		_rayCast.TargetPosition = _rayCast.ToLocal(_startPos.GlobalPosition);
+		_rayCast.ForceRaycastUpdate();
+		_goBack = true;
 	}
 }

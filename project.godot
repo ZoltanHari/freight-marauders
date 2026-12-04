@@ -21,6 +21,7 @@ config/icon="res://Assets/sprites/icon.svg"
 
 [display]
 
+window/size/initial_position=Vector2i(0, 1000)
 window/stretch/mode="canvas_items"
 
 [dotnet]

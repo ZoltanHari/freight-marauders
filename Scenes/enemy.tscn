@@ -43,8 +43,9 @@ debug_enabled = true
 wait_time = 0.05
 autostart = true
 
-[node name="EndChase" type="Timer" parent="."]
+[node name="StopFollow" type="Timer" parent="."]
 wait_time = 2.5
+one_shot = true
 
 [node name="LOS" type="RayCast2D" parent="."]
 target_position = Vector2(5466.67, 0)
